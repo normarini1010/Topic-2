@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incremental and Radical Innovation Quiz</title>
+<style>
+:root {
+  --navy:#233a78;
+  --purple:#68489b;
+  --gold:#d9a928;
+  --bg:#f7f6fb;
+  --card:#ffffff;
+  --text:#1c2340;
+  --muted:#65708a;
+  --ok:#167a55;
+  --bad:#b33a42;
+  --border:#dfe3ef;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:linear-gradient(135deg,#f4f7ff,#faf5ff);
+  color:var(--text); font-family:Arial,Helvetica,sans-serif;
+}
+.wrap{max-width:960px;margin:0 auto;padding:28px 16px 52px}
+.hero{
+  background:linear-gradient(135deg,var(--navy),var(--purple));
+  color:white;border-radius:22px;padding:28px;box-shadow:0 12px 30px rgba(35,58,120,.18);
+}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px)}
+.hero p{margin:6px 0;line-height:1.55}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badge{background:rgba(255,255,255,.16);padding:7px 11px;border-radius:999px;font-size:13px}
+.progress-wrap{margin:22px 0 8px}
+.progress-label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:7px}
+.progress{height:10px;background:#e8eaf2;border-radius:999px;overflow:hidden}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--purple));transition:.25s}
+.question{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:22px;margin:18px 0;box-shadow:0 7px 20px rgba(41,50,90,.06)
+}
+.qhead{font-weight:700;font-size:19px;margin-bottom:10px;color:var(--navy)}
+.scenario{line-height:1.6;margin-bottom:16px}
+.option{
+  display:block;border:1px solid var(--border);border-radius:12px;padding:12px 14px;
+  margin:9px 0;cursor:pointer;transition:.15s;background:#fff
+}
+.option:hover{border-color:#aeb7d7;background:#fafbff}
+.option input{margin-right:10px;accent-color:var(--purple)}
+.option.correct{border-color:#74b69e;background:#eefaf5}
+.option.wrong{border-color:#d79398;background:#fff1f2}
+.feedback{display:none;margin-top:13px;padding:12px 14px;border-radius:10px;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:#edf9f4;color:#145b43}
+.feedback.bad{background:#fff0f1;color:#8b2931}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+button{
+  border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer
+}
+#submitBtn{background:var(--navy);color:white}
+#resetBtn{background:#eceef7;color:var(--navy)}
+#result{
+  display:none;margin-top:24px;background:white;border:2px solid var(--gold);
+  border-radius:18px;padding:24px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.06)
+}
+#result h2{margin:0 0 8px;color:var(--navy);font-size:30px}
+.score{font-size:44px;font-weight:800;color:var(--purple);margin:8px 0}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.45}
+@media(max-width:600px){.question{padding:17px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>Incremental & Radical Innovation</h1>
+    <p><strong>Interactive Real-World Application Quiz</strong></p>
+    <p>Read each scenario and identify the innovation approach that best fits the business decision.</p>
+    <div class="meta">
+      <span class="badge">5 Questions</span>
+      <span class="badge">5 Marks</span>
+      <span class="badge">Immediate Result</span>
+      <span class="badge">No Data Storage</span>
+    </div>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progress</span><span id="progressText">0 of 5 answered</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+
+  <form id="quiz"></form>
+
+  <div class="actions">
+    <button type="button" id="submitBtn">Submit Quiz</button>
+    <button type="button" id="resetBtn">Try Again</button>
+  </div>
+
+  <section id="result" aria-live="polite">
+    <h2>Your Result</h2>
+    <div class="score" id="score"></div>
+    <p id="resultText"></p>
+  </section>
+
+  <p class="note">
+    Privacy: This quiz runs entirely in the learner's browser. It does not use cookies, local storage,
+    databases, analytics, or network requests, and no result is stored or transmitted.
+  </p>
+</div>
+
+<script>
+const questions = [{"title": "Scenario 1 – Smartphone Battery Upgrade", "scenario": "A smartphone manufacturer receives repeated customer complaints that its current model does not last a full day. For the next version, the company keeps the same basic smartphone and operating system but improves battery life, camera performance, and charging speed. The changes are introduced using the company’s existing technology and capabilities.", "options": ["Radical innovation – because a completely new market is created", "Incremental innovation – because selected features of an existing product are improved", "Radical innovation – because the company uses technology", "Neither – because product improvements are not innovation"], "answer": 1, "explanation": "The core product remains the same while selected features are improved. This reflects small, continuous improvement, customer responsiveness, lower relative risk, and value enhancement."}, {"title": "Scenario 2 – Personalised AI Learning Platform", "scenario": "An education technology start-up develops an AI-based learning platform that continuously adapts lessons, activities, and feedback to each learner’s progress. Instead of providing the same fixed course to every learner, the platform creates a personalised learning pathway in real time. The company expects the solution to change how digital learning services are delivered.", "options": ["Incremental innovation – because it simply adds another feature to a normal course", "Incremental innovation – because it reduces operating costs", "Radical innovation – because it creates significantly different customer value using new technological capability", "Neither – because AI cannot be used for innovation"], "answer": 2, "explanation": "The solution changes how value is delivered and offers a significantly different way of solving the learning problem. AI-enabled personalised services and AI learning platforms are examples linked to radical innovation."}, {"title": "Scenario 3 – Eco-Friendly Bakery Packaging", "scenario": "A successful neighbourhood bakery wants to respond to customers who are increasingly concerned about plastic waste. Rather than changing its products or business model, the bakery replaces its existing packaging with recyclable and eco-friendly materials while keeping the same products, prices, and sales channels.", "options": ["Radical innovation – because sustainability always creates a new market", "Incremental innovation – because packaging is improved while the core offering remains", "Radical innovation – because the bakery must invest in new materials", "Neither – because packaging does not affect customer value"], "answer": 1, "explanation": "The bakery builds on an existing offering and improves packaging to strengthen value and differentiation. The core offering remains unchanged, which is characteristic of incremental innovation."}, {"title": "Scenario 4 – From Car Ownership to Mobility Subscription", "scenario": "An automotive company sees younger customers becoming less interested in owning cars. It proposes a new service in which customers pay a monthly subscription to access different vehicles when needed rather than purchasing one vehicle. The company must develop a digital platform, redesign revenue arrangements, and create new operating processes.", "options": ["Incremental innovation – because the company still provides cars", "Incremental innovation – because subscription is only a marketing change", "Radical innovation – because the business model changes how value is created, delivered, and captured", "Neither – because business models are unrelated to innovation"], "answer": 2, "explanation": "Moving from ownership to subscription or platform access substantially changes the value proposition and how the business creates, delivers, and captures value. This reflects radical innovation."}, {"title": "Scenario 5 – On-Demand 3D Printed Spare Parts", "scenario": "A manufacturer normally produces spare parts in large batches, stores them in warehouses, and ships them to distributors. It is considering a system where approved digital designs are sent to local 3D-printing centres so that parts can be produced on demand near the customer. This could reduce traditional inventory needs but requires significant investment, experimentation, technical expertise, and customer acceptance.", "options": ["Incremental innovation – because it only makes inventory slightly more efficient", "Radical innovation – because it can transform production and inventory practices using a substantially different process", "Incremental innovation – because all process changes are incremental", "Neither – because high investment prevents innovation"], "answer": 1, "explanation": "On-demand 3D printing can substantially change traditional production and inventory practices. The higher investment, experimentation, expertise, and uncertainty are also characteristics associated with radical innovation."}];
+const quiz = document.getElementById('quiz');
+const letters = ['A','B','C','D'];
+
+questions.forEach((q, i) => {
+  const section = document.createElement('section');
+  section.className = 'question';
+  section.dataset.index = i;
+  section.innerHTML = `
+    <div class="qhead">${i+1}. ${q.title}</div>
+    <div class="scenario">${q.scenario}</div>
+    <div class="opts"></div>
+    <div class="feedback" id="fb${i}"></div>
+  `;
+  const opts = section.querySelector('.opts');
+  q.options.forEach((opt, j) => {
+    const label = document.createElement('label');
+    label.className = 'option';
+    label.innerHTML = `<input type="radio" name="q${i}" value="${j}"> <strong>${letters[j]}.</strong> ${opt}`;
+    opts.appendChild(label);
+  });
+  quiz.appendChild(section);
+});
+
+function updateProgress() {
+  let answered = 0;
+  questions.forEach((_, i) => {
+    if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  });
+  document.getElementById('progressText').textContent = `${answered} of ${questions.length} answered`;
+  document.getElementById('progressBar').style.width = `${(answered/questions.length)*100}%`;
+}
+quiz.addEventListener('change', updateProgress);
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  let answered = 0, score = 0;
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const section = document.querySelector(`.question[data-index="${i}"]`);
+    const labels = section.querySelectorAll('.option');
+    const fb = document.getElementById(`fb${i}`);
+    labels.forEach(l => l.classList.remove('correct','wrong'));
+    fb.className = 'feedback';
+    if (!selected) {
+      fb.textContent = 'Please select an answer for this question.';
+      fb.classList.add('show','bad');
+      return;
+    }
+    answered++;
+    const chosen = Number(selected.value);
+    labels[q.answer].classList.add('correct');
+    if (chosen === q.answer) {
+      score++;
+      fb.textContent = 'Well done. ' + q.explanation;
+      fb.classList.add('show','good');
+    } else {
+      labels[chosen].classList.add('wrong');
+      fb.textContent = `The best answer is ${letters[q.answer]}. ` + q.explanation;
+      fb.classList.add('show','bad');
+    }
+  });
+
+  if (answered < questions.length) {
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('score').textContent = `${answered} / ${questions.length} answered`;
+    document.getElementById('resultText').textContent = 'Please answer all five questions before completing the quiz.';
+    document.getElementById('result').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const pct = Math.round(score/questions.length*100);
+  let msg = pct === 100 ? 'Excellent. You can clearly distinguish incremental and radical innovation.'
+          : pct >= 80 ? 'Very good. You have a strong understanding of both innovation approaches.'
+          : pct >= 60 ? 'Good effort. Review the explanations for the scenarios you missed.'
+          : 'Review the key differences between gradual improvement and fundamental market or business-model change, then try again.';
+  document.getElementById('score').textContent = `${score} / ${questions.length} (${pct}%)`;
+  document.getElementById('resultText').textContent = msg;
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  quiz.reset();
+  document.querySelectorAll('.option').forEach(l => l.classList.remove('correct','wrong'));
+  document.querySelectorAll('.feedback').forEach(f => { f.className='feedback'; f.textContent=''; });
+  document.getElementById('result').style.display = 'none';
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
